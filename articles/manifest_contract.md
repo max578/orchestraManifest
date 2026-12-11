@@ -266,7 +266,7 @@ orchestra_manifest(
   data_hash          = manifest_data_hash(data.frame(), NULL, NULL, NULL,
                                           NA_integer_)
 )
-#> Error:
+#> Error in `orchestra_manifest()`:
 #> ! <orchestraManifest::orchestra_manifest> object is invalid:
 #> - a derived manifest must record >= 1 `consumed_manifests` (provenance lineage is required, not optional)
 ```
@@ -512,10 +512,10 @@ schema or the pipeline stops there, loudly, rather than three functions
 later on a wrong number nobody can trace back to its source. The
 provenance rule refuses the same way at construction: a manifest
 declaring `metadata$derived = TRUE` with no `consumed_manifests` refuses
-with \<:orchestra_manifest\> object is invalid: - a derived manifest
-must record \>= 1 `consumed_manifests` (provenance lineage is required,
-not optional), so an approximation cannot be minted without a traceable
-handle to what it approximated.
+with object is invalid: - a derived manifest must record \>= 1
+`consumed_manifests` (provenance lineage is required, not optional), so
+an approximation cannot be minted without a traceable handle to what it
+approximated.
 
 The refusal and abstention predicates close the same gap from the
 producer’s side.
@@ -585,13 +585,13 @@ demonstration, which draws its hundred-observation mixture sample under
 ``` r
 
 sessionInfo()
-#> R version 4.6.1 (2026-06-24)
+#> R version 4.6.2 (2026-10-29)
 #> Platform: x86_64-pc-linux-gnu
-#> Running under: Ubuntu 24.04.5 LTS
+#> Running under: Ubuntu 26.04.1 LTS
 #> 
 #> Matrix products: default
 #> BLAS:   /usr/lib/x86_64-linux-gnu/openblas-pthread/libblas.so.3 
-#> LAPACK: /usr/lib/x86_64-linux-gnu/openblas-pthread/libopenblasp-r0.3.26.so;  LAPACK version 3.12.0
+#> LAPACK: /usr/lib/x86_64-linux-gnu/openblas-pthread/libopenblasp-r0.3.32.so;  LAPACK version 3.12.0
 #> 
 #> locale:
 #>  [1] LC_CTYPE=C.UTF-8       LC_NUMERIC=C           LC_TIME=C.UTF-8       
@@ -609,19 +609,19 @@ sessionInfo()
 #> [1] orchestraManifest_0.2.0.9000
 #> 
 #> loaded via a namespace (and not attached):
-#>  [1] vctrs_0.7.3         cli_3.6.6           knitr_1.52         
-#>  [4] rlang_1.3.0         xfun_0.62           otel_0.2.0         
-#>  [7] textshaping_1.0.5   S7_0.2.2            data.table_1.18.6.1
+#>  [1] vctrs_0.7.4         cli_3.6.6           knitr_1.52         
+#>  [4] rlang_1.3.0         xfun_0.63           otel_0.3.0         
+#>  [7] textshaping_1.1.0   S7_1.0.1            data.table_1.18.6.1
 #> [10] jsonlite_2.0.0      labeling_0.4.3      glue_1.8.1         
-#> [13] proxymix_0.17.0     htmltools_0.5.9     PESTO_0.11.1.9000  
-#> [16] ragg_1.5.2          sass_0.4.10         scales_1.4.0       
-#> [19] rmarkdown_2.32      grid_4.6.1          evaluate_1.0.5     
+#> [13] proxymix_0.17.0     htmltools_0.5.9     PESTO_0.12.0.9000  
+#> [16] ragg_1.6.0          sass_0.5.0          scales_1.4.0       
+#> [19] rmarkdown_2.32      grid_4.6.2          evaluate_1.0.5     
 #> [22] jquerylib_0.1.4     fastmap_1.2.0       yaml_2.3.12        
-#> [25] lifecycle_1.0.5     compiler_4.6.1      mvnfast_0.2.8      
+#> [25] lifecycle_1.0.5     compiler_4.6.2      mvnfast_0.2.8      
 #> [28] fs_2.1.0            RColorBrewer_1.1-3  Rcpp_1.1.2         
-#> [31] systemfonts_1.3.2   farver_2.1.2        digest_0.6.39      
+#> [31] systemfonts_1.3.6   farver_2.1.2        digest_0.6.39      
 #> [34] viridisLite_0.4.3   R6_2.6.1            pillar_1.11.1      
-#> [37] bslib_0.12.0        withr_3.0.3         tools_4.6.1        
-#> [40] gtable_0.3.6        pkgdown_2.2.1       ggplot2_4.0.3      
+#> [37] bslib_0.12.0        withr_3.0.3         tools_4.6.2        
+#> [40] gtable_0.3.6        pkgdown_2.2.1       ggplot2_4.0.5      
 #> [43] cachem_1.1.0        desc_1.4.3
 ```
